@@ -32,4 +32,7 @@
 
     - role: gnome
 
+    # Wayland compositor shell
+    - role: dankmaterialshell
+
     # - role: antigravity  # Disabled - to be added later
