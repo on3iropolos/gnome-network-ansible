@@ -1,0 +1,35 @@
+---
+- name: Verify dms binary is available
+  ansible.builtin.command: which dms
+  register: dms_binary
+  changed_when: false
+  failed_when: dms_binary.rc != 0
+  tags: [verify, dankmaterialshell]
+
+- name: Verify dms version
+  ansible.builtin.command: dms --version
+  register: dms_version
+  changed_when: false
+  tags: [verify, dankmaterialshell]
+
+- name: Display DMS version
+  ansible.builtin.debug:
+    var: dms_version.stdout_lines
+  tags: [verify, dankmaterialshell]
+
+- name: Verify DMS config directory exists
+  ansible.builtin.stat:
+    path: "/home/{{ dms_user }}/.config/niri/dms"
+  register: dms_config_dir
+  failed_when: not dms_config_dir.stat.exists
+  tags: [verify, dankmaterialshell]
+
+- name: Verify DMS systemd user service is enabled
+  ansible.builtin.systemd:
+    name: dms
+    scope: user
+  become: true
+  become_user: "{{ dms_user }}"
+  register: dms_service
+  failed_when: not dms_service.status.IsEnabled
+  tags: [verify, dankmaterialshell]

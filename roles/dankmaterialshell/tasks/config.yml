@@ -1,0 +1,104 @@
+---
+- name: Ensure DMS config directories exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ dms_user }}"
+    group: "{{ dms_user }}"
+    mode: "0755"
+  loop:
+    - "/home/{{ dms_user }}/.config/niri/dms"
+    - "/home/{{ dms_user }}/.config/environment.d"
+    - "/home/{{ dms_user }}/.config/DankMaterialShell"
+  tags: [dankmaterialshell]
+
+- name: Deploy environment.d config
+  ansible.builtin.template:
+    src: 90-dms.conf.j2
+    dest: "/home/{{ dms_user }}/.config/environment.d/90-dms.conf"
+    owner: "{{ dms_user }}"
+    group: "{{ dms_user }}"
+    mode: "0644"
+  tags: [dankmaterialshell]
+
+- name: Deploy niri DMS color config
+  ansible.builtin.template:
+    src: dms/colors.kdl.j2
+    dest: "/home/{{ dms_user }}/.config/niri/dms/colors.kdl"
+    owner: "{{ dms_user }}"
+    group: "{{ dms_user }}"
+    mode: "0644"
+  tags: [dankmaterialshell]
+
+- name: Deploy niri DMS layout config
+  ansible.builtin.template:
+    src: dms/layout.kdl.j2
+    dest: "/home/{{ dms_user }}/.config/niri/dms/layout.kdl"
+    owner: "{{ dms_user }}"
+    group: "{{ dms_user }}"
+    mode: "0644"
+  tags: [dankmaterialshell]
+
+- name: Deploy niri DMS alt-tab config
+  ansible.builtin.template:
+    src: dms/alttab.kdl.j2
+    dest: "/home/{{ dms_user }}/.config/niri/dms/alttab.kdl"
+    owner: "{{ dms_user }}"
+    group: "{{ dms_user }}"
+    mode: "0644"
+  tags: [dankmaterialshell]
+
+- name: Deploy niri DMS keybinds config
+  ansible.builtin.template:
+    src: dms/binds.kdl.j2
+    dest: "/home/{{ dms_user }}/.config/niri/dms/binds.kdl"
+    owner: "{{ dms_user }}"
+    group: "{{ dms_user }}"
+    mode: "0644"
+  tags: [dankmaterialshell]
+
+- name: Deploy niri DMS output config stub
+  ansible.builtin.copy:
+    content: ""
+    dest: "/home/{{ dms_user }}/.config/niri/dms/outputs.kdl"
+    owner: "{{ dms_user }}"
+    group: "{{ dms_user }}"
+    mode: "0644"
+    force: false
+  tags: [dankmaterialshell]
+
+- name: Deploy niri DMS cursor config stub
+  ansible.builtin.copy:
+    content: ""
+    dest: "/home/{{ dms_user }}/.config/niri/dms/cursor.kdl"
+    owner: "{{ dms_user }}"
+    group: "{{ dms_user }}"
+    mode: "0644"
+    force: false
+  tags: [dankmaterialshell]
+
+- name: Deploy niri DMS window rules config stub
+  ansible.builtin.copy:
+    content: ""
+    dest: "/home/{{ dms_user }}/.config/niri/dms/windowrules.kdl"
+    owner: "{{ dms_user }}"
+    group: "{{ dms_user }}"
+    mode: "0644"
+    force: false
+  tags: [dankmaterialshell]
+
+- name: Check if niri config exists
+  ansible.builtin.stat:
+    path: "/home/{{ dms_user }}/.config/niri/config.kdl"
+  register: niri_config_stat
+  tags: [dankmaterialshell]
+
+- name: Deploy niri starter config with DMS integration
+  ansible.builtin.template:
+    src: niri/config.kdl.j2
+    dest: "/home/{{ dms_user }}/.config/niri/config.kdl"
+    owner: "{{ dms_user }}"
+    group: "{{ dms_user }}"
+    mode: "0644"
+  when: not niri_config_stat.stat.exists
+  tags: [dankmaterialshell]

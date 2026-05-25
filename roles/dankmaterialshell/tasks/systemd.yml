@@ -1,0 +1,9 @@
+---
+- name: Enable DMS systemd user service
+  ansible.builtin.systemd:
+    name: dms
+    enabled: true
+    scope: user
+  become: true
+  become_user: "{{ dms_user }}"
+  tags: [dankmaterialshell]

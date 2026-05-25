@@ -1,0 +1,14 @@
+---
+- name: Install DMS packages
+  ansible.builtin.include_tasks: setup.yml
+
+- name: Deploy DMS configuration
+  ansible.builtin.include_tasks: config.yml
+
+- name: Enable DMS systemd user service
+  ansible.builtin.include_tasks: systemd.yml
+
+- name: Verification
+  ansible.builtin.include_tasks: verify.yml
+  tags: [verify]
+  when: verify_enabled

@@ -1,0 +1,22 @@
+--- 
+dms_optional_packages:
+  - cava
+  - cliphist
+  - matugen
+  - qt6-multimedia
+  - wl-clipboard
+  - wtype
+  - i2c-tools
+
+dms_user: "{{ user_name }}"
+
+dms_compositor: niri
+
+dms_environment_vars:
+  QT_QPA_PLATFORM: wayland
+  QT_QPA_PLATFORMTHEME: gtk3
+  ELECTRON_OZONE_PLATFORM_HINT: auto
+
+dms_terminal: ghostty
+
+verify_enabled: true

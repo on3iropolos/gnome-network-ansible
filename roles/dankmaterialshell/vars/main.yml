@@ -1,0 +1,6 @@
+---
+dms_required_packages:
+  - dms-shell
+
+# Packages that are optional deps for dms-shell but we install unconditionally
+# dsearch is not available in Arch repos or AUR as of 2026-05

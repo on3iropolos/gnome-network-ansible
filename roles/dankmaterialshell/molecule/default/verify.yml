@@ -1,0 +1,17 @@
+---
+- name: Verify
+  hosts: all
+  become: true
+  tasks:
+    - name: Verify dms binary is available
+      ansible.builtin.command: which dms
+      changed_when: false
+      failed_when: false
+      register: dms_binary
+
+    - name: Assert dms binary exists
+      ansible.builtin.assert:
+        that:
+          - dms_binary.rc == 0
+        fail_msg: "dms binary not found in PATH"
+        success_msg: "dms binary found"

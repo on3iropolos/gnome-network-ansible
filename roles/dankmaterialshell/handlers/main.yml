@@ -1,0 +1,8 @@
+---
+- name: Restart DMS
+  ansible.builtin.systemd:
+    name: dms
+    state: restarted
+    scope: user
+  become: true
+  become_user: "{{ dms_user }}"

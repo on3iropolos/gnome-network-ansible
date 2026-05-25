@@ -1,0 +1,21 @@
+---
+galaxy_info:
+  namespace: gnome_network
+  role_name: dankmaterialshell
+  author: Gnome Network Ansible project
+  description: Install and configure Dank Material Shell (DMS)
+  license: MIT
+  min_ansible_version: "2.9"
+  platforms:
+    - name: ArchLinux
+      versions:
+        - all
+  galaxy_tags:
+    - dms
+    - dankmaterialshell
+    - wayland
+    - desktop
+    - shell
+    - niri
+
+dependencies: []

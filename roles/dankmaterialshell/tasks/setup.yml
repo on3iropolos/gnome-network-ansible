@@ -1,0 +1,12 @@
+---
+- name: Install DMS and core dependencies
+  ansible.builtin.package:
+    name: "{{ dms_required_packages }}"
+    state: present
+  tags: [dankmaterialshell]
+
+- name: Install optional DMS packages
+  ansible.builtin.package:
+    name: "{{ dms_optional_packages }}"
+    state: present
+  tags: [dankmaterialshell]
